@@ -1,0 +1,2 @@
+# Brainrot-Sim
+SKIBIDI SKIBIDI
