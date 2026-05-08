@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧠 Brainrot Simulator 2.0 FULL</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Comic Sans MS;
+    background:linear-gradient(45deg,#ff00ff,#00ffff);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+h1{
+    font-size:50px;
+    margin-top:10px;
+    animation:shake 0.2s infinite;
+    text-shadow:3px 3px black;
+}
+
+@keyframes shake{
+    0%{transform:translate(1px,1px);}
+    50%{transform:translate(-1px,-2px);}
+    100%{transform:translate(2px,1px);}
+}
+
+#brainrot{
+    font-size:35px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    margin:8px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+#clickBtn{
+    background:yellow;
+    box-shadow:0 0 20px yellow;
+}
+
+#shop, #achievements{
+    position:fixed;
+    top:10px;
+    width:230px;
+    background:rgba(0,0,0,0.5);
+    padding:10px;
+    border-radius:15px;
+}
+
+#shop{right:10px;}
+#achievements{left:10px;}
+
+.shopBtn{
+    width:100%;
+    margin-top:5px;
+    font-size:13px;
+}
+
+.meme{
+    position:absolute;
+    font-size:30px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    from{transform:translateY(-100px);}
+    to{transform:translateY(120vh);}
+}
+
+.flash{
+    animation:flash 0.2s infinite;
+}
+
+@keyframes flash{
+    0%{background:red;}
+    25%{background:blue;}
+    50%{background:lime;}
+    75%{background:purple;}
+    100%{background:black;}
+}
+
+#boss{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:28px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 BRAINROT SIMULATOR 2.0</h1>
+
+<div id="brainrot">Brainrot: 0</div>
+
+<button id="clickBtn">CLICK FOR BRAINROT</button>
+
+<br>
+
+<button onclick="saveGame()">💾 Save</button>
+<button onclick="loadGame()">📂 Load</button>
+<button onclick="prestige()">🔁 Prestige</button>
+
+<div id="shop">
+<h3>🛒 Shop</h3>
+
+<button class="shopBtn" onclick="buy(1)">+1 Click Power (25)</button>
+<button class="shopBtn" onclick="buy(2)">Auto Rot (100)</button>
+<button class="shopBtn" onclick="buy(3)">x2 Mult (250)</button>
+<button class="shopBtn" onclick="buy(4)">Chaos Mode (500)</button>
+
+<hr>
+
+<button class="shopBtn" onclick="buy(5)">⚡ Crit Chance (150)</button>
+<button class="shopBtn" onclick="buy(6)">👹 Boss Damage (200)</button>
+<button class="shopBtn" onclick="buy(7)">🧠 Idle Boost (300)</button>
+<button class="shopBtn" onclick="buy(8)">💸 Dopamine Printer (750)</button>
+<button class="shopBtn" onclick="buy(9)">🌀 Reality Collapse (2000)</button>
+</div>
+
+<div id="achievements">
+<h3>🏆 Achievements</h3>
+<div id="achList"></div>
+</div>
+
+<div id="boss">👹 Boss HP: 200</div>
+
+<script>
+let brainrot = 0;
+let clickPower = 1;
+let auto = 0;
+let mult = 1;
+
+let critChance = 0;
+let bossDamage = 1;
+let idleMult = 1;
+
+let chaos = false;
+let printer = false;
+let realityCollapse = false;
+
+let bossHP = 200;
+
+const memes = ["💀","🗿","🔥","🤡","OHIO","SIGMA","GYATT","SKIBIDI","RIZZ"];
+
+let achievements = [];
+
+function update(){
+    document.getElementById("brainrot").innerText =
+        "Brainrot: " + brainrot;
+
+    if(brainrot > 50 && !achievements.includes("1")){
+        achievements.push("1");
+        addAch("💀 First Brain Damage");
+    }
+
+    if(brainrot > 500 && !achievements.includes("2")){
+        achievements.push("2");
+        addAch("🏚️ Ohio Resident");
+    }
+}
+
+function addAch(text){
+    let d=document.createElement("div");
+    d.innerText=text;
+    document.getElementById("achList").appendChild(d);
+}
+
+document.getElementById("clickBtn").onclick = () => {
+
+    let gain = clickPower * mult;
+
+    if(Math.random() < critChance){
+        gain *= 5;
+        document.body.classList.add("flash");
+        setTimeout(()=>document.body.classList.remove("flash"),150);
+    }
+
+    brainrot += gain;
+
+    if(printer) brainrot += 10;
+
+    if(chaos){
+        brainrot += Math.random()*20;
+        document.body.style.filter =
+            "hue-rotate(" + Math.random()*360 + "deg)";
+    }
+
+    spawnMeme();
+    damageBoss();
+    update();
+};
+
+function spawnMeme(){
+    let m=document.createElement("div");
+    m.className="meme";
+    m.innerText=memes[Math.floor(Math.random()*memes.length)];
+    m.style.left=Math.random()*100+"vw";
+    document.body.appendChild(m);
+    setTimeout(()=>m.remove(),4000);
+}
+
+function buy(id){
+
+    if(id===1 && brainrot>=25){
+        brainrot-=25;
+        clickPower++;
+    }
+
+    if(id===2 && brainrot>=100){
+        brainrot-=100;
+        auto++;
+    }
+
+    if(id===3 && brainrot>=250){
+        brainrot-=250;
+        mult*=2;
+    }
+
+    if(id===4 && brainrot>=500){
+        brainrot-=500;
+        chaos=true;
+    }
+
+    if(id===5 && brainrot>=150){
+        brainrot-=150;
+        critChance += 0.05;
+    }
+
+    if(id===6 && brainrot>=200){
+        brainrot-=200;
+        bossDamage += 2;
+    }
+
+    if(id===7 && brainrot>=300){
+        brainrot-=300;
+
+        setInterval(()=>{
+            brainrot += auto * idleMult;
+            update();
+        },1000);
+    }
+
+    if(id===8 && brainrot>=750){
+        brainrot-=750;
+        printer=true;
+    }
+
+    if(id===9 && brainrot>=2000){
+        brainrot-=2000;
+        realityCollapse=true;
+        document.body.classList.add("flash");
+    }
+
+    update();
+}
+
+function damageBoss(){
+    if(bossHP>0){
+        bossHP -= clickPower * bossDamage;
+
+        if(realityCollapse){
+            bossHP -= 5;
+        }
+
+        document.getElementById("boss").innerText =
+            "👹 Boss HP: " + bossHP;
+    }
+}
+
+function prestige(){
+    brainrot=0;
+    clickPower=1;
+    auto=0;
+    mult=1;
+    chaos=false;
+    printer=false;
+    realityCollapse=false;
+    bossHP=200;
+    update();
+}
+
+function saveGame(){
+    localStorage.setItem("brainrot",JSON.stringify({
+        brainrot,clickPower,auto,mult,
+        critChance,bossDamage,idleMult,
+        chaos,printer,realityCollapse,bossHP
+    }));
+    alert("Saved");
+}
+
+function loadGame(){
+    let d=JSON.parse(localStorage.getItem("brainrot"));
+    if(!d)return;
+
+    Object.assign(window,d);
+    update();
+    alert("Loaded");
+}
+
+setInterval(()=>{
+    brainrot += auto;
+    update();
+},1000);
+
+</script>
+
+</body>
+</html>
